@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wodziński — Fotograf, Warszawa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #EFEAE2;
+    --bg-alt: #DFD8CC;
+    --ink: #2B2A26;
+    --ink-muted: #6E6659;
+    --line: #C6BCA9;
+    --white: #FAF8F4;
+  }
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+  h1,h2,h3{
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    margin: 0;
+  }
+  a{ color: inherit; text-decoration: none; }
+  img{ max-width:100%; display:block; }
+
+  .eyebrow{
+    font-family:'Jost', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  .swash{
+    width: 74px; height: 14px;
+    margin: 20px auto;
+    opacity: 0.55;
+  }
+
+  /* NAV */
+  header{
+    position: sticky; top:0; z-index:100;
+    display:flex; justify-content:space-between; align-items:center;
+    padding: 26px 6vw;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+  .logo{ font-family:'Cormorant Garamond', serif; font-size:1.3rem; letter-spacing: 0.04em; }
+  nav a{
+    font-size:0.72rem; margin-left: 34px;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--ink-muted);
+    transition: color .2s;
+  }
+  nav a:hover{ color: var(--ink); }
+  nav{ display:flex; }
+
+  /* HERO */
+  .hero{
+    min-height: 88vh;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center;
+    padding: 80px 6vw;
+  }
+  .hero .eyebrow{ margin-bottom: 6px; }
+  .hero h1{
+    font-size: clamp(2.6rem, 7vw, 4.6rem);
+    line-height: 1.15;
+    max-width: 16ch;
+    letter-spacing: 0.01em;
+  }
+  .hero h1 em{ font-style: italic; }
+  .hero p.lead{
+    margin-top: 26px;
+    max-width: 46ch;
+    color: var(--ink-muted);
+    font-size: 1.05rem;
+  }
+  .hero-actions{ margin-top: 44px; display:flex; gap:16px; flex-wrap:wrap; justify-content:center; }
+  .btn{
+    display:inline-block;
+    padding: 15px 34px;
+    text-decoration:none;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    transition: all .25s;
+    border: 1px solid var(--ink);
+  }
+  .btn-primary{
+    background: var(--ink); color: var(--white);
+  }
+  .btn-primary:hover{ background: transparent; color: var(--ink); }
+  .btn-ghost{
+    color: var(--ink);
+  }
+  .btn-ghost:hover{ background: var(--ink); color: var(--white); }
+
+  /* SECTION SHARED */
+  section{ padding: 110px 6vw; }
+  .section-head{
+    text-align:center;
+    max-width: 640px;
+    margin: 0 auto 70px;
+  }
+  .section-head h2{ font-size: clamp(2rem, 4.5vw, 2.8rem); letter-spacing: 0.01em; }
+  .section-head p{ color: var(--ink-muted); margin-top: 18px; font-size:0.98rem; }
+
+  .alt{ background: var(--bg-alt); }
+
+  /* CATEGORY TAGS */
+  .categories{
+    display:flex; justify-content:center; gap: 40px; flex-wrap:wrap;
+    margin-top: 30px;
+  }
+  .categories span{
+    font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--ink-muted);
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  /* GALLERY */
+  .gallery{
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .frame{
+    position: relative;
+    overflow:hidden;
+    background: var(--bg-alt);
+    aspect-ratio: 4/5;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .frame img{ width:100%; height:100%; object-fit:cover; position:absolute; inset:0; }
+  .frame .placeholder-label{
+    color: var(--ink-muted); font-size:0.68rem; text-align:center; padding: 16px;
+    border: 1px solid var(--line);
+    margin: 12px;
+    position:absolute; inset:12px;
+    display:flex; align-items:center; justify-content:center;
+    letter-spacing: 0.06em;
+  }
+
+  /* PACKAGES */
+  .packages{
+    max-width: 900px; margin: 0 auto;
+    display:flex; flex-direction:column;
+  }
+  .package{
+    display:grid;
+    grid-template-columns: 120px 1fr auto;
+    gap: 30px;
+    align-items:start;
+    padding: 36px 0;
+    border-top: 1px solid var(--line);
+  }
+  .packages > .package:last-child{ border-bottom: 1px solid var(--line); }
+  .package .num{
+    font-family:'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    color: var(--ink-muted);
+  }
+  .package h3{ font-size: 1.5rem; margin-bottom: 10px; }
+  .package .tags{ font-size:0.78rem; color: var(--ink-muted); margin-bottom: 12px; letter-spacing: 0.03em; }
+  .package .details{ font-size: 0.88rem; color: var(--ink-muted); }
+  .package .details b{ color: var(--ink); font-weight: 500; }
+  .package .price{
+    font-family:'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    text-align:right;
+    white-space: nowrap;
+  }
+  .package .price small{
+    display:block; font-family:'Jost',sans-serif; font-size: 0.65rem; color: var(--ink-muted);
+    letter-spacing: 0.06em; margin-top:4px;
+  }
+
+  /* OPINIE */
+  .testimonials{
+    max-width: 900px; margin: 0 auto;
+    display:grid; grid-template-columns: 1fr 1fr; gap: 40px 60px;
+  }
+  .testimonial{
+    border-top: 1px solid var(--line);
+    padding-top: 26px;
+  }
+  .testimonial p{
+    font-family:'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    line-height: 1.5;
+    margin: 0 0 16px;
+  }
+  .testimonial .who{
+    font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-muted);
+  }
+
+  /* JAK REZERWOWAC */
+  .steps{
+    max-width: 760px; margin: 0 auto;
+    display:grid; grid-template-columns: repeat(3,1fr); gap: 50px;
+    text-align:center;
+  }
+  .step .num{
+    font-family:'Cormorant Garamond', serif; font-size: 2.4rem; color: var(--ink-muted);
+    margin-bottom: 14px;
+  }
+  .step h3{ font-size: 1.2rem; margin-bottom: 10px; }
+  .step p{ color: var(--ink-muted); font-size: 0.9rem; }
+
+  /* CONTACT */
+  .contact{ text-align:center; }
+  .contact h2{ font-size: clamp(2rem, 5vw, 3.2rem); max-width: 18ch; margin: 0 auto 22px; }
+  .contact p.lead{ color: var(--ink-muted); max-width: 44ch; margin: 0 auto 40px; }
+  .contact-links{ display:flex; justify-content:center; gap: 16px; flex-wrap:wrap; }
+
+  footer{
+    padding: 34px 6vw; display:flex; justify-content:space-between; align-items:center;
+    font-size:0.72rem; color: var(--ink-muted);
+    border-top: 1px solid var(--line);
+    letter-spacing: 0.04em;
+    flex-wrap:wrap; gap: 12px;
+  }
+
+  @media (max-width: 860px){
+    nav{ display:none; }
+    .gallery{ grid-template-columns: repeat(2,1fr); }
+    .testimonials{ grid-template-columns: 1fr; }
+    .steps{ grid-template-columns: 1fr; gap: 40px; }
+    .package{ grid-template-columns: 1fr; gap: 10px; }
+    .package .price{ text-align:left; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Wodziński</div>
+  <nav>
+    <a href="galeria.html">Galeria</a>
+    <a href="#oferta">Oferta</a>
+    <a href="#opinie">Opinie</a>
+    <a href="#kontakt">Kontakt</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">Fotograf · Warszawa</div>
+  <svg class="swash" viewBox="0 0 74 14" xmlns="http://www.w3.org/2000/svg"><path d="M2 10 C 20 2, 40 2, 72 8" stroke="#6E6659" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>
+  <h1>Chwile, do których<br><em>będziesz wracać.</em></h1>
+  <p class="lead">Nie reżyseruję Waszego życia. Chwytam światło, emocje i gesty — portrety, sesje rodzinne, pary i marki osobiste.</p>
+  <div class="hero-actions">
+    <a href="#kontakt" class="btn btn-primary">Umów sesję</a>
+    <a href="galeria.html" class="btn btn-ghost">Zobacz portfolio</a>
+  </div>
+</section>
+
+<section id="galeria" class="alt">
+  <div class="section-head">
+    <div class="eyebrow">Portfolio</div>
+    <h2>Wybrane kadry</h2>
+    <div class="categories">
+      <span>Portret &amp; wizerunek</span>
+      <span>Sesje rodzinne &amp; dla par</span>
+      <span>Lifestyle &amp; storytelling</span>
+    </div>
+  </div>
+  <div class="gallery">
+    <div class="frame"><div class="placeholder-label">Wstaw zdjęcie<br>portret-01.jpg</div></div>
+    <div class="frame"><div class="placeholder-label">Wstaw zdjęcie<br>rodzina-01.jpg</div></div>
+    <div class="frame"><div class="placeholder-label">Wstaw zdjęcie<br>lifestyle-01.jpg</div></div>
+    <div class="frame"><div class="placeholder-label">Wstaw zdjęcie<br>wizerunek-01.jpg</div></div>
+    <div class="frame"><div class="placeholder-label">Wstaw zdjęcie<br>portret-02.jpg</div></div>
+    <div class="frame"><div class="placeholder-label">Wstaw zdjęcie<br>rodzina-02.jpg</div></div>
+    <div class="frame"><div class="placeholder-label">Wstaw zdjęcie<br>lifestyle-02.jpg</div></div>
+    <div class="frame"><div class="placeholder-label">Wstaw zdjęcie<br>wizerunek-02.jpg</div></div>
+  </div>
+  <div style="text-align:center; margin-top:50px;">
+    <a href="galeria.html" class="btn btn-ghost">Zobacz pełne portfolio</a>
+  </div>
+</section>
+
+<section id="oferta">
+  <div class="section-head">
+    <div class="eyebrow">Cennik</div>
+    <h2>Oferta</h2>
+    <p>Pięć pakietów — od krótkiej sesji plenerowej po pełne doświadczenie z wizażem i albumem.</p>
+  </div>
+  <div class="packages">
+    <div class="package">
+      <div class="num">01</div>
+      <div>
+        <h3>Basic</h3>
+        <div class="tags">Portret · Kameralny lifestyle · Sesja par</div>
+        <div class="details">Idealny wybór na szybką sesję w plenerze.<br><b>Czas:</b> ok. 30 minut &nbsp;·&nbsp; <b>Lokalizacja:</b> plener lub Wasze wnętrze<br><b>W pakiecie:</b> 5 dopracowanych ujęć &nbsp;·&nbsp; <b>Dla Ciebie:</b> wersja cyfrowa</div>
+      </div>
+      <div class="price">300 zł<small>+60 zł/dodatkowe ujęcie</small></div>
+    </div>
+    <div class="package">
+      <div class="num">02</div>
+      <div>
+        <h3>Essence</h3>
+        <div class="tags">Portret · Kameralny lifestyle · Sesja par</div>
+        <div class="details">Idealny wybór na spójne kadry wizerunkowe lub szybką sesję plenerową.<br><b>Czas:</b> do 60 minut &nbsp;·&nbsp; <b>Lokalizacja:</b> plener lub Wasze wnętrze<br><b>W pakiecie:</b> konsultacja stylizacji + 8 ujęć &nbsp;·&nbsp; <b>Dla Ciebie:</b> 8 odbitek 15×23 cm na papierze jedwabnym + wersja cyfrowa</div>
+      </div>
+      <div class="price">600 zł<small>+60 zł/dodatkowe ujęcie</small></div>
+    </div>
+    <div class="package">
+      <div class="num">03</div>
+      <div>
+        <h3>Storyteller</h3>
+        <div class="tags">Rodzina i pary · Pełny lifestyle · Storytelling</div>
+        <div class="details">Głęboka, wielowątkowa opowieść bez pośpiechu — skupiamy się na Waszych relacjach i przestrzeni.<br><b>Czas:</b> 1,5–2,5 h &nbsp;·&nbsp; <b>Lokalizacja:</b> plener, studio lub dom<br><b>W pakiecie:</b> personalizowany moodboard + 15 ujęć &nbsp;·&nbsp; <b>Dla Ciebie:</b> minialbum w płóciennej oprawie + wersja cyfrowa</div>
+      </div>
+      <div class="price">900 zł<small>+60 zł/dodatkowe ujęcie</small></div>
+    </div>
+    <div class="package">
+      <div class="num">04</div>
+      <div>
+        <h3>Experience</h3>
+        <div class="tags">Sesje rodzinne i pary · Edytorial mody · Marki osobiste</div>
+        <div class="details">Luksusowe doświadczenie fotograficzne od A do Z.<br><b>Czas:</b> bez limitu &nbsp;·&nbsp; <b>Lokalizacja:</b> plener, dom lub studio<br><b>W pakiecie:</b> nieograniczona liczba ujęć, zmiana stylizacji, kilka lokalizacji, personalizowany moodboard &nbsp;·&nbsp; <b>Dla Ciebie:</b> ręcznie oprawiany fotoalbum + pendrive</div>
+      </div>
+      <div class="price">1800 zł</div>
+    </div>
+    <div class="package">
+      <div class="num">05</div>
+      <div>
+        <h3>Experience+</h3>
+        <div class="tags">Sesje rodzinne i pary · Edytorial mody · Marki osobiste</div>
+        <div class="details">Luksusowe doświadczenie fotograficzne od A do Z, z pełnym przygotowaniem.<br><b>Czas:</b> bez limitu &nbsp;·&nbsp; <b>Lokalizacja:</b> plener, dom lub studio<br><b>W pakiecie:</b> to co w Experience + usługa Make-Up &amp; Hair &nbsp;·&nbsp; <b>Dla Ciebie:</b> ręcznie oprawiany fotoalbum + pendrive</div>
+      </div>
+      <div class="price">2400 zł</div>
+    </div>
+  </div>
+</section>
+
+<section id="opinie" class="alt">
+  <div class="section-head">
+    <div class="eyebrow">Referencje</div>
+    <h2>Opinie</h2>
+  </div>
+  <div class="testimonials">
+    <div class="testimonial">
+      <p>"Boże, zdjęcia są przepiękne! Jestem zachwycony efektem. Dziękuję za profesjonalizm, miłą atmosferę podczas sesji i świetną współpracę."</p>
+      <div class="who">Klient · sesja lifestyle</div>
+    </div>
+    <div class="testimonial">
+      <p>"Dziękuję za świetne zdjęcia, które wykorzystałem do plakatu promującego moją wystawę. Budują moją markę osobistą na social mediach."</p>
+      <div class="who">Krzysztof Lewandowski · Google, 5/5</div>
+    </div>
+    <div class="testimonial">
+      <p>"Jedna z najlepszych sesji jakie miałam. Ze zwykłej, codziennej ulicznej przestrzeni potrafi zrobić coś magicznego i wyjątkowego. Pełen profesjonalizm."</p>
+      <div class="who">Klientka · sesja portretowa</div>
+    </div>
+    <div class="testimonial">
+      <p>"Współpraca z tym fotografem to czysta przyjemność. Nawet jeśli ktoś nie ma doświadczenia przed obiektywem, bardzo szybko przestaje się stresować."</p>
+      <div class="who">Kamila Filipczak · Google, 5/5</div>
+    </div>
+  </div>
+</section>
+
+<section id="jak-rezerwowac">
+  <div class="section-head">
+    <div class="eyebrow">Rezerwacja</div>
+    <h2>Jak rezerwować</h2>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <div class="num">01</div>
+      <h3>Napisz lub zadzwoń</h3>
+      <p>Skontaktuj się przez Instagram, telefon lub e-mail.</p>
+    </div>
+    <div class="step">
+      <div class="num">02</div>
+      <h3>Podaj termin i pakiet</h3>
+      <p>Wskaż interesujący Cię termin oraz pakiet z oferty.</p>
+    </div>
+    <div class="step">
+      <div class="num">03</div>
+      <h3>Ustalamy szczegóły</h3>
+      <p>Wspólnie dopracowujemy styl, lokalizację i moodboard sesji.</p>
+    </div>
+  </div>
+</section>
+
+<section class="contact alt" id="kontakt">
+  <div class="eyebrow" style="margin-bottom:18px;">Porozmawiajmy o Twojej sesji</div>
+  <h2>Napisz, a znajdziemy termin,<br>który Ci pasuje.</h2>
+  <p class="lead">Zaobserwuj mnie na Instagramie i napisz wiadomość — chętnie odpowiem na wszystkie pytania o sesję.</p>
+  <div class="contact-links">
+    <a href="https://instagram.com/wodzinski_fotograf_warszawa" class="btn btn-primary" target="_blank">Instagram</a>
+    <a href="mailto:kontakt@twoja-domena.pl" class="btn btn-ghost">Napisz e-mail</a>
+  </div>
+</section>
+
+<footer>
+  <div>Warszawa · Wodziński</div>
+  <div>© 2026 Wszystkie prawa zastrzeżone</div>
+</footer>
+
+<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+<script>
+  if (window.netlifyIdentity) {
+    window.netlifyIdentity.on("init", user => {
+      if (!user) {
+        window.netlifyIdentity.on("login", () => {
+          document.location.href = "/admin/";
+        });
+      }
+    });
+  }
+</script>
+</body>
+</html>

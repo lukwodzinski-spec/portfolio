@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — Wodziński, Fotograf Warszawa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #EFEAE2;
+    --bg-alt: #DFD8CC;
+    --ink: #2B2A26;
+    --ink-muted: #6E6659;
+    --line: #C6BCA9;
+    --white: #FAF8F4;
+  }
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+  h1,h2,h3{
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    margin: 0;
+  }
+  a{ color: inherit; text-decoration: none; }
+  img{ max-width:100%; display:block; }
+
+  .eyebrow{
+    font-family:'Jost', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  /* NAV */
+  header{
+    position: sticky; top:0; z-index:100;
+    display:flex; justify-content:space-between; align-items:center;
+    padding: 26px 6vw;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+  .logo{ font-family:'Cormorant Garamond', serif; font-size:1.3rem; letter-spacing: 0.04em; }
+  nav a{
+    font-size:0.72rem; margin-left: 34px;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--ink-muted);
+    transition: color .2s;
+  }
+  nav a:hover, nav a.active{ color: var(--ink); }
+  nav{ display:flex; }
+
+  /* PAGE HEAD */
+  .page-head{
+    text-align:center;
+    padding: 90px 6vw 60px;
+  }
+  .page-head h1{ font-size: clamp(2.4rem, 6vw, 3.6rem); }
+  .page-head p{ color: var(--ink-muted); max-width: 46ch; margin: 20px auto 0; }
+
+  section{ padding: 20px 6vw 110px; }
+
+  .category-head{
+    max-width: 1200px; margin: 0 auto 30px;
+    display:flex; align-items:baseline; justify-content:space-between;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 18px;
+  }
+  .category-head h2{ font-size: 1.7rem; }
+  .category-head span{ font-size:0.72rem; color: var(--ink-muted); letter-spacing:0.1em; text-transform:uppercase; }
+
+  .gallery-block{ margin-bottom: 90px; }
+
+  /* GALLERY */
+  .gallery{
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .frame{
+    position: relative;
+    overflow:hidden;
+    background: var(--bg-alt);
+    aspect-ratio: 4/5;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .frame img{ width:100%; height:100%; object-fit:cover; position:absolute; inset:0; }
+  .frame .placeholder-label{
+    color: var(--ink-muted); font-size:0.68rem; text-align:center; padding: 16px;
+    border: 1px solid var(--line);
+    margin: 12px;
+    position:absolute; inset:12px;
+    display:flex; align-items:center; justify-content:center;
+    letter-spacing: 0.06em;
+  }
+
+  .btn{
+    display:inline-block;
+    padding: 15px 34px;
+    text-decoration:none;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    transition: all .25s;
+    border: 1px solid var(--ink);
+  }
+  .btn-primary{ background: var(--ink); color: var(--white); }
+  .btn-primary:hover{ background: transparent; color: var(--ink); }
+
+  .cta{ text-align:center; padding: 20px 6vw 110px; }
+  .cta p{ color: var(--ink-muted); margin-bottom: 30px; }
+
+  footer{
+    padding: 34px 6vw; display:flex; justify-content:space-between; align-items:center;
+    font-size:0.72rem; color: var(--ink-muted);
+    border-top: 1px solid var(--line);
+    letter-spacing: 0.04em;
+    flex-wrap:wrap; gap: 12px;
+  }
+
+  @media (max-width: 860px){
+    nav{ display:none; }
+    .gallery{ grid-template-columns: repeat(2,1fr); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo"><a href="index.html">Wodziński</a></div>
+  <nav>
+    <a href="galeria.html" class="active">Galeria</a>
+    <a href="index.html#oferta">Oferta</a>
+    <a href="index.html#opinie">Opinie</a>
+    <a href="index.html#kontakt">Kontakt</a>
+  </nav>
+</header>
+
+<div class="page-head">
+  <div class="eyebrow">Portfolio</div>
+  <h1>Pełna galeria</h1>
+  <p>Wybór sesji portretowych, rodzinnych, lifestyle i wizerunkowych — kadry, do których wracają moi klienci.</p>
+</div>
+
+<section>
+
+  <div class="gallery-block">
+    <div class="category-head">
+      <h2>Portret &amp; wizerunek</h2>
+      <span id="count-portret">—</span>
+    </div>
+    <div class="gallery" id="grid-portret"></div>
+  </div>
+
+  <div class="gallery-block">
+    <div class="category-head">
+      <h2>Sesje rodzinne &amp; dla par</h2>
+      <span id="count-rodzina">—</span>
+    </div>
+    <div class="gallery" id="grid-rodzina"></div>
+  </div>
+
+  <div class="gallery-block">
+    <div class="category-head">
+      <h2>Lifestyle &amp; storytelling</h2>
+      <span id="count-lifestyle">—</span>
+    </div>
+    <div class="gallery" id="grid-lifestyle"></div>
+  </div>
+
+</section>
+
+<script>
+  async function loadGallery(){
+    const categories = ["portret", "rodzina", "lifestyle"];
+    try{
+      const res = await fetch('data/gallery.json');
+      const data = await res.json();
+      categories.forEach(cat => renderCategory(cat, data[cat] || []));
+    }catch(e){
+      categories.forEach(cat => renderCategory(cat, []));
+    }
+  }
+  function renderCategory(cat, items){
+    const grid = document.getElementById('grid-' + cat);
+    const count = document.getElementById('count-' + cat);
+    if(!items.length){
+      grid.innerHTML = '<div class="frame"><div class="placeholder-label">Brak zdjęć — dodaj w panelu /admin</div></div>';
+      count.textContent = '0 zdjęć';
+      return;
+    }
+    count.textContent = items.length + ' zdjęć';
+    grid.innerHTML = items.map(it =>
+      '<div class="frame"><img src="' + it.src + '" alt="' + (it.alt || '') + '"></div>'
+    ).join('');
+  }
+  loadGallery();
+</script>
+
+<div class="cta">
+  <p>Podobał Ci się styl zdjęć? Porozmawiajmy o Twojej sesji.</p>
+  <a href="index.html#kontakt" class="btn btn-primary">Umów sesję</a>
+</div>
+
+<footer>
+  <div>Warszawa · Wodziński</div>
+  <div>© 2026 Wszystkie prawa zastrzeżone</div>
+</footer>
+
+</body>
+</html>
